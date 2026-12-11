@@ -4,25 +4,48 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import edu.fran.examendic.dto.PrestamoResponseDTO;
 import edu.fran.examendic.service.IPrestamoService;
 
-@RestController 
-@RequestMapping ("(api/prestamos")
+@RestController
+@RequestMapping("api/prestamos")
 
 public class PrestamoController {
 
-    @Autowired 
+    @Autowired
     private IPrestamoService servicePrestamo;
 
-    @GetMapping 
-    ResponseEntity<List<PrestamoResponseDTO>> listarPrestamos (){
+    @GetMapping
+    ResponseEntity<List<PrestamoResponseDTO>> listarPrestamos() {
+
+        List<PrestamoResponseDTO> lPreResDTO = servicePrestamo.listarPrestamos();
+
+        return ResponseEntity.ok(lPreResDTO);
+    }
+
+    @GetMapping("/{id}")
+    ResponseEntity<PrestamoResponseDTO> buscarPorId(@PathVariable Long id) {
+
+        try {
+            PrestamoResponseDTO preResDTO = servicePrestamo.buscarPorId(id);
+            return ResponseEntity.ok(preResDTO);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    ResponseEntity<Void> eliminarPrestamo(@PathVariable Long id) {
 
         return null;
+
     }
-    
+
 }
