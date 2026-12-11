@@ -53,19 +53,26 @@ public class PrestamoController {
         return ResponseEntity.status(404).build();
     }
 
-
-    @PostMapping 
-    ResponseEntity<PrestamoResponseDTO> crearPrestamo(@RequestBody PrestamoRequestDTO preReqDTO){
+    @PostMapping
+    ResponseEntity<PrestamoResponseDTO> crearPrestamo(@RequestBody PrestamoRequestDTO preReqDTO) {
 
         try {
             PrestamoResponseDTO preResDTO = servicePrestamo.crearPrestamo(preReqDTO);
             return ResponseEntity.status(201).body(preResDTO);
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(400).build();
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
-            return ResponseEntity.
+            return ResponseEntity.status(404).build();
         }
+    }
+
+    @GetMapping ("/buscar/{id}")
+    ResponseEntity<List<PrestamoResponseDTO>> buscarPrestamosUsuario (@PathVariable Long id){
 
         return null;
+
     }
 
 }

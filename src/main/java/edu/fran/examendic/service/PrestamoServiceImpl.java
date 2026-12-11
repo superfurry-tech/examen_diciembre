@@ -72,14 +72,14 @@ public class PrestamoServiceImpl implements IPrestamoService {
     @Override
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO preReqDTO) {
 
-        Optional<Libro> optLib = repoLibro.findById(preReqDTO.LibroId());
+        Optional<Libro> optLib = repoLibro.findById(preReqDTO.libroId());
         if (optLib.isEmpty()) {
-            throw new IllegalAccessError("Libro no existe");
+            throw new IllegalStateException("Libro no existe");
         }
 
         Optional<Usuario> optUsu = repoUsuario.findById(preReqDTO.usuarioId());
         if (optUsu.isEmpty()) {
-            throw new Illegal
+            throw new IllegalStateException("Usuario no existe");
         }
 
         if (preReqDTO.fecha() == null) {
@@ -103,6 +103,27 @@ public class PrestamoServiceImpl implements IPrestamoService {
                 preBD.getLibro().getTitulo(), preBD.getFecha(), preBD.getDias());
 
         return preResDTO;
+    }
+
+    @Override
+    public List<PrestamoResponseDTO> buscarPrestamosUsuario(Long id) {
+        Optional<Usuario> opt = repoUsuario.findById(id);
+
+        if (opt.isEmpty()) {
+            throw new IllegalArgumentException("Usuario no existe");
+        }
+
+        Usuario usu = opt.get();
+
+        List<PrestamoResponseDTO> lPreResDTO = new ArrayList<>();
+
+        List<Prestamo> lPre = repoPrestamo.findByUsuarioId(id);
+        for (Prestamo prestamo : lPre) {
+            PrestamoResponseDTO preResDTO = new PrestamoResponseDTO(prestamo.getId(), prestamo.getUsuario().getNombre(), prestamo.getLibro().getTitulo(), prestamo.getFecha(), prestamo.getDias());
+        }
+
+
+        return null;
     }
 
 }

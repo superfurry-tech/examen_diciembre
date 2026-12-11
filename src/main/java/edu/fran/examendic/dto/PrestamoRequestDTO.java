@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public record PrestamoRequestDTO(
         Long usuarioId,
-        Long LibroId,
+        Long libroId,
         LocalDate fecha,
         Integer dias) {
 
