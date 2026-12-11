@@ -57,6 +57,14 @@ public class PrestamoController {
     @PostMapping 
     ResponseEntity<PrestamoResponseDTO> crearPrestamo(@RequestBody PrestamoRequestDTO preReqDTO){
 
+        try {
+            PrestamoResponseDTO preResDTO = servicePrestamo.crearPrestamo(preReqDTO);
+            return ResponseEntity.status(201).body(preResDTO);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.
+        }
+
         return null;
     }
 

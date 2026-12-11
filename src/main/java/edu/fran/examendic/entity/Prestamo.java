@@ -2,6 +2,7 @@ package edu.fran.examendic.entity;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,8 +20,10 @@ public class Prestamo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column (nullable = false)
     private LocalDate fecha;
 
+    @Column (nullable = false)
     private Integer dias;
 
     @ManyToOne

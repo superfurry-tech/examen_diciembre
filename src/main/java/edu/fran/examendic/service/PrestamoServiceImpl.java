@@ -74,19 +74,35 @@ public class PrestamoServiceImpl implements IPrestamoService {
 
         Optional<Libro> optLib = repoLibro.findById(preReqDTO.LibroId());
         if (optLib.isEmpty()) {
-            throw new IllegalArgumentException("Libro no existe");
+            throw new IllegalAccessError("Libro no existe");
         }
 
         Optional<Usuario> optUsu = repoUsuario.findById(preReqDTO.usuarioId());
         if (optUsu.isEmpty()) {
-            throw new IllegalArgumentException("Usuario no existe");
+            throw new Illegal
         }
 
-        if (preReqDTO) {
-            
+        if (preReqDTO.fecha() == null) {
+            throw new IllegalArgumentException("Fecha de préstamos no puede ser nula");
         }
 
-        return null;
+        if (preReqDTO.dias() == null) {
+            throw new IllegalArgumentException("Días concedidos no pueden ser nulos");
+        }
+
+        Libro lib = optLib.get();
+        Usuario usu = optUsu.get();
+
+        Prestamo pre = new Prestamo(preReqDTO.fecha(), preReqDTO.dias());
+        pre.setUsuario(usu);
+        pre.setLibro(lib);
+
+        Prestamo preBD = repoPrestamo.save(pre);
+
+        PrestamoResponseDTO preResDTO = new PrestamoResponseDTO(preBD.getId(), preBD.getUsuario().getNombre(),
+                preBD.getLibro().getTitulo(), preBD.getFecha(), preBD.getDias());
+
+        return preResDTO;
     }
 
 }
