@@ -68,11 +68,16 @@ public class PrestamoController {
         }
     }
 
-    @GetMapping ("/buscar/{id}")
-    ResponseEntity<List<PrestamoResponseDTO>> buscarPrestamosUsuario (@PathVariable Long id){
+    @GetMapping("/buscar/{id}")
+    ResponseEntity<List<PrestamoResponseDTO>> buscarPrestamosUsuario(@PathVariable Long id) {
 
-        return null;
-
+        try {
+            List<PrestamoResponseDTO> lPreResDTO = servicePrestamo.buscarPrestamosUsuario(id);
+            return ResponseEntity.status(200).body(lPreResDTO);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(404).build();
+        }
     }
 
 }

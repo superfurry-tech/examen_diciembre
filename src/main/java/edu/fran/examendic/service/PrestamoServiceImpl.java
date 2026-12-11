@@ -113,17 +113,16 @@ public class PrestamoServiceImpl implements IPrestamoService {
             throw new IllegalArgumentException("Usuario no existe");
         }
 
-        Usuario usu = opt.get();
-
         List<PrestamoResponseDTO> lPreResDTO = new ArrayList<>();
 
         List<Prestamo> lPre = repoPrestamo.findByUsuarioId(id);
         for (Prestamo prestamo : lPre) {
-            PrestamoResponseDTO preResDTO = new PrestamoResponseDTO(prestamo.getId(), prestamo.getUsuario().getNombre(), prestamo.getLibro().getTitulo(), prestamo.getFecha(), prestamo.getDias());
+            PrestamoResponseDTO preResDTO = new PrestamoResponseDTO(prestamo.getId(), prestamo.getUsuario().getNombre(),
+                    prestamo.getLibro().getTitulo(), prestamo.getFecha(), prestamo.getDias());
+            lPreResDTO.add(preResDTO);
         }
 
-
-        return null;
+        return lPreResDTO;
     }
 
 }
